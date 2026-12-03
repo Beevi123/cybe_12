@@ -59,8 +59,34 @@ Step 1. Promote your server to Domain Controller
 9. Click Install.
 10. Server will restart.
 
+    <img width="1300" height="941" alt="Screenshot 2026-12-02 143744" src="https://github.com/user-attachments/assets/93ee0db3-eaa7-4482-aaad-99857a2375ae" />
+
+
 
  <img width="1298" height="902" alt="Screenshot 2026-12-02 143025" src="https://github.com/user-attachments/assets/680687e6-781b-43d6-a779-7d7df35bd7ab" />
+
+
+ <img width="1105" height="862" alt="Screenshot 2026-12-02 181256" src="https://github.com/user-attachments/assets/f5244e2c-5414-4bc4-85e3-318d8441c530" />
+
+
+
+ <img width="1105" height="862" alt="Screenshot 2026-12-02 181256" src="https://github.com/user-attachments/assets/21e48b86-6544-4e57-8266-ae9673bc294e" />
+
+
+
+ <img width="1008" height="875" alt="Screenshot 2026-11-19 212605" src="https://github.com/user-attachments/assets/46f540f4-c49e-4417-9594-c7a8493e0ba4" />
+
+
+
+ <img width="922" height="570" alt="Screenshot 2026-11-19 212626" src="https://github.com/user-attachments/assets/6a2d68e6-75ec-4d7f-82c9-2bc5304b6a72" />
+
+
+
+ 
+
+
+
+
    
 
 
