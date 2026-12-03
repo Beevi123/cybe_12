@@ -82,6 +82,26 @@ Step 1. Promote your server to Domain Controller
 
 
 
+
+ Manage users and accounts.
+Created domain users and groups.
+Created Organizational Units (OUs).
+Configured Group Policy Objects (GPOs).
+
+ <img width="1065" height="731" alt="Screenshot 2026-11-19 221910" src="https://github.com/user-attachments/assets/a169ce1b-abbf-44be-a9ec-b0ec0386878f" />
+
+
+ #using script 1000 users are generated
+
+ <img width="977" height="626" alt="Screenshot 2026-12-02 235345" src="https://github.com/user-attachments/assets/dfe7fb93-bdf1-4bf3-bf7c-a2f16d8f8f2c" />
+
+ <img width="1132" height="872" alt="Screenshot 2026-12-02 235905" src="https://github.com/user-attachments/assets/7efb8222-ea66-483e-b613-552874484794" />
+
+
+
+
+
+
  
 
 
