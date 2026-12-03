@@ -22,6 +22,10 @@ Step 1. Promote your server to Domain Controller
 10. Server will restart.
 
 
+ <img width="1298" height="902" alt="Screenshot 2026-12-02 143025" src="https://github.com/user-attachments/assets/680687e6-781b-43d6-a779-7d7df35bd7ab" />
+   
+
+
 
 
   
