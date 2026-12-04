@@ -105,6 +105,227 @@ Configured Group Policy Objects (GPOs).
 
 
 
+Windows Server 2022 – Active Directory Practice Guide
+
+Level: Beginner to Junior Active Directory Administrator
+Environment: Windows Server 2022
+Domain: corp.local
+Practice OU: IT
+
+1. Create an Organizational Unit (OU)
+
+Scenario: Your company wants a separate OU for IT department employees.
+
+Command:
+
+New-ADOrganizationalUnit -Name "IT" -Path "DC=corp,DC=local"
+
+Explanation:
+
+New-ADOrganizationalUnit – creates an OU.
+
+-Name – specifies the OU name.
+
+-Path – specifies where the OU is created.
+
+Verify:
+
+Get-ADOrganizationalUnit -Filter *
+
+2. Create a Security Group
+
+Scenario: Your IT manager wants a security group called IT-Team.
+
+Command:
+
+New-ADGroup -Name "IT-Team" `
+-GroupScope Global `
+-GroupCategory Security `
+-Path "OU=IT,DC=corp,DC=local"
+
+Explanation:
+
+New-ADGroup – creates an AD group.
+
+-Name – group name.
+
+-GroupScope Global – creates a global group.
+
+-GroupCategory Security – creates a security group.
+
+-Path – places the group in the IT OU.
+
+Verify:
+
+Get-ADGroup -Identity "IT-Team"
+
+Note: Create the group only once. If it already exists, do not recreate it.
+
+3. Create a New Employee Account – Sarah Johnson
+
+Scenario: Sarah Johnson joins the IT department.
+
+Account details:
+
+Full name: Sarah Johnson
+
+Username: sjohnson
+
+OU: IT
+
+Command:
+
+New-ADUser -Name "Sarah Johnson" `
+-SamAccountName "sjohnson" `
+-Path "OU=IT,DC=corp,DC=local"
+
+Explanation:
+
+New-ADUser – creates a user account.
+
+-Name – employee's full name.
+
+-SamAccountName – login username.
+
+-Path – OU where the account is created.
+
+Important: This creates the account but does not automatically enable it. To create an enabled account with a password:
+
+$Password = Read-Host "Enter temporary password" -AsSecureString
+
+New-ADUser -Name "Sarah Johnson" `
+-SamAccountName "sjohnson" `
+-Path "OU=IT,DC=corp,DC=local" `
+-AccountPassword $Password `
+-Enabled $true
+
+4. Create Another Employee Account – Michael Brown
+
+Scenario: Michael Brown joins the IT department.
+
+Account details:
+
+Full name: Michael Brown
+
+Username: mbrown
+
+OU: IT
+
+Command:
+
+New-ADUser -Name "Michael Brown" `
+-SamAccountName "mbrown" `
+-Path "OU=IT,DC=corp,DC=local"
+
+Verify:
+
+Get-ADUser "mbrown"
+
+5. Add Employees to the IT-Team Group
+
+Scenario: Your IT manager wants Sarah and Michael added to the IT-Team security group.
+
+Command:
+
+Add-ADGroupMember -Identity "IT-Team" -Members "mbrown","sjohnson"
+
+To add John Smith as well:
+
+Add-ADGroupMember -Identity "IT-Team" -Members "mbrown","sjohnson","jsmith"
+
+Explanation:
+
+Add-ADGroupMember – adds users to a group.
+
+-Identity – identifies the group.
+
+-Members – identifies the user accounts.
+
+Verify:
+
+Get-ADGroupMember -Identity "IT-Team"
+
+6. Check Whether an Account Is Enabled or Locked
+
+Scenario: Michael Brown reports that he cannot log in. You need to investigate his account.
+
+Command:
+
+Get-ADUser "mbrown" -Properties Enabled,LockedOut
+
+Explanation:
+
+Enabled – checks whether the account is enabled.
+
+LockedOut – checks whether the account is locked.
+
+Example output:
+
+Enabled   : True
+LockedOut : True
+
+This means the account is enabled but locked out.
+
+7. Unlock an Employee Account
+
+Scenario: Michael's account is locked. Your manager authorizes you to unlock it.
+
+Command:
+
+Unlock-ADAccount -Identity "mbrown"
+
+Verify:
+
+Get-ADUser "mbrown" -Properties LockedOut
+
+Expected output:
+
+LockedOut : False
+
+8. Disable an Employee Account
+
+Scenario: John Smith leaves the company. HR requests that his account be disabled.
+
+Command:
+
+Disable-ADAccount -Identity "jsmith"
+
+Verify:
+
+Get-ADUser "jsmith" -Properties Enabled
+
+Expected output:
+
+Enabled : False
+
+Explanation: Disabling an account prevents the user from signing in with that AD account.
+
+9. Reset an Employee Password
+
+Scenario: Sarah Johnson forgets her password. Your manager authorizes a password reset.
+
+Step 1: Set a temporary password.
+
+$Password = Read-Host "Enter temporary password" -AsSecureString
+
+Set-ADAccountPassword -Identity "sjohnson" -Reset -NewPassword $Password
+
+Step 2: Require a password change at next login.
+
+Set-ADUser -Identity "sjohnson" -ChangePasswordAtLogon $true
+
+Explanation:
+
+Set-ADAccountPassword – resets the account password.
+
+-Reset – performs an administrative password reset.
+
+-NewPassword – specifies the new secure password.
+
+Set-ADUser – modifies user account properties.
+
+-ChangePasswordAtLogon $true – requires the user to change the temporary password at their next sign-in.
+
 
 
 
