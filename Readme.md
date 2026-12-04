@@ -100,6 +100,13 @@ Configured Group Policy Objects (GPOs).
 
 
 
+ Adding Windows 11 to the admin
+ <img width="440" height="481" alt="Screenshot 2026-12-04 091502" src="https://github.com/user-attachments/assets/cecdab76-0ff0-4206-92a8-1638dd4ad571" />
+
+
+
+
+
 
 
  
